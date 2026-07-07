@@ -10,8 +10,20 @@
     <script>
         const onLoad = (evt)=> {
             const componentName = evt.currentTarget.dataset.name;
-            const componentElement = document.createElement(componentName);
-            document.body.append(componentElement);
+            const webComponent = document.createElement(componentName);
+
+            const options = [
+                { value: "opt1", text: "Option 1" },
+                { value: "opt2", text: "Option 2" },
+                { value: "opt3", text: "Option 3" }
+            ];
+            options.forEach(opt => {
+                const option = document.createElement("option");
+                option.value = opt.value;
+                option.textContent = opt.text;
+                webComponent.appendChild(option);
+            });
+            document.body.append(webComponent);
         }
 
         const onError = (err)=> {
