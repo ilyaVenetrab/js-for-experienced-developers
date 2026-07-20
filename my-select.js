@@ -47,12 +47,11 @@ class MySelect extends HTMLElement {
     }
 
     #renderOptions() {
-        const optionsEl = this.#createOptions(this.#collectOptions());
+        this.#fillOptions(this.#collectOptions());
         this.querySelectorAll('option').forEach(el => el.remove());
-        this.append(optionsEl);
     }
 
-    #createOptions(options) {
+    #fillOptions(options) {
         const template = document.createElement('template');
         template.innerHTML = `
             <label class="option">
@@ -61,17 +60,12 @@ class MySelect extends HTMLElement {
             </label>
         `;
 
-        const container = document.createElement('div');
-        container.className = 'select-popup-options';
-
         options.forEach(({ value, text }) => {
             const fragment = template.content.cloneNode(true);
             const label = fragment.querySelector('.option');
             label.dataset.value = value;
             label.querySelector('.option-text').textContent = text;
-            container.append(label);
+            this.#optionsBox.append(label);
         });
-
-        return container;
     }
 }
